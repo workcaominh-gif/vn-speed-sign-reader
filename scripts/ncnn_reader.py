@@ -1,4 +1,4 @@
-"""Run the shipped speed-sign reader (release/sign-reader.param + .bin, NCNN fp32) with plain PyTorch ops.
+"""Run the shipped speed-sign reader (weights/sign-reader.param + .bin, NCNN fp32) with plain PyTorch ops.
 
 No ncnn, ONNX or Core ML runtime needed: the .param file is a straight chain of conv+relu / maxpool / GAP / linear / softmax
 layers, and the .bin holds [4-byte tag + fp32 weights (+ fp32 bias)] per layer. Input: RGB uint8 32x32, output: 14 probabilities.
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LABELS = ["other"] + [str(v) for v in range(10, 130, 10)] + ["end"]  # edge/signs/labels.py CLASSES
 
 
-def load(param=ROOT / "release/sign-reader.param", binf=ROOT / "release/sign-reader.bin"):
+def load(param=ROOT / "weights/sign-reader.param", binf=ROOT / "weights/sign-reader.bin"):
     data = Path(binf).read_bytes(); pos = 0
     layers = []
     for line in Path(param).read_text().splitlines()[2:]:

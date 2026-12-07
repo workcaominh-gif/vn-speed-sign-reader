@@ -1,7 +1,7 @@
 """Render media/demo.mp4 + media/demo.gif: the shipped speed-sign reader run on 12 example images of the public sign set.
 Per example: frame (ground-truth box already drawn in the set's example image) -> 128 px crop -> 32x32 -> reader -> top-3 probabilities.
 The detector is NOT run (its weights are not in this repo); the box and crop come from the dataset. The reader is run for real
-(release/sign-reader.param/.bin via scripts/ncnn_reader.py).   Needs torch, numpy, Pillow, ffmpeg.
+(weights/sign-reader.param/.bin via scripts/ncnn_reader.py).   Needs torch, numpy, Pillow, ffmpeg.
 usage: python3 scripts/make_demo.py
 """
 import subprocess, sys

@@ -8,7 +8,7 @@ Detection and reading of Vietnamese speed-limit signs from dashcam frames, plus 
 
 **Video:** [media/demo.mp4](media/demo.mp4) (40 s, 960x540). For 12 example images of the public sign set it shows the frame, the 128 px crop, the 32x32 reader input and the reader's top-3 probabilities. What is real and what is not:
 
-- The reader is run for real: `release/sign-reader.param` and `.bin` (the shipped NCNN weights) are loaded by `scripts/ncnn_reader.py` with plain PyTorch ops and run on each crop.
+- The reader is run for real: `weights/sign-reader.param` and `.bin` (the shipped NCNN weights) are loaded by `scripts/ncnn_reader.py` with plain PyTorch ops and run on each crop.
 - The detector is not run. Its weights are not in this repo, so the box and the crop come from the dataset's ground truth.
 - The "by eye" line is my own reading of the image; the examples have no label file here. By that reading 6 of the 12 are right (30, 40, 50, 60, 70, 90), 4 are wrong (110 read as 100; a 60 read as 80; a cut-off 50 read as other; a no-parking sign read as 30, which this reader cannot express because prohibition signs belong to the separate reader), and 2 are too blurry to judge. These 12 are illustration, not a measurement: the measured numbers are in Results. The video is not footage of a drive.
 
