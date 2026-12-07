@@ -1,0 +1,7 @@
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+onnxruntime==1.20.1
+torch==2.5.1
+matplotlib==3.9.2
+ultralytics==8.4.150
+pytest==9.2.0

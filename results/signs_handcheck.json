@@ -1,0 +1,16 @@
+{
+ "method": "For each confirmed limit on the Vietnamese drives: the frame with the box and the 3-4 crops that confirmed it (edge/signs/run_video.py output), looked at by eye.",
+ "checked": 7,
+ "correct": 6,
+ "false_read": 1,
+ "summary": "7 confirmations in 37 min: 6 correct (100, 80, 70, 50, 60, 60); 1 false read: a 5 km/h sign at the QL51 toll plaza read as 50 (5 is not a reader class). Signs passed without a confirmation (misses) were not counted.",
+ "items": [
+  {"video": "hcm-vungtau", "t": 78.3, "read": "50", "truth": "5", "verdict": "false_read", "why": "5 km/h sign at a toll booth; 5 is not in the reader's classes"},
+  {"video": "hcm-vungtau", "t": 159.0, "read": "100", "truth": "100", "verdict": "correct"},
+  {"video": "hcm-vungtau", "t": 162.3, "read": "80", "truth": "80", "verdict": "correct", "why": "far small sign, crops clearly 80"},
+  {"video": "hcm-vungtau", "t": 165.0, "read": "70", "truth": "70", "verdict": "correct"},
+  {"video": "mocbai-hcm", "t": 38.0, "read": "50", "truth": "50", "verdict": "correct"},
+  {"video": "vn-city", "t": 39.7, "read": "60", "truth": "60", "verdict": "correct", "why": "small blurry sign over the street; digits look like 60"},
+  {"video": "vn-mbtruck", "t": 29.7, "read": "60", "truth": "60 (with an 80 on the same panel)", "verdict": "correct", "why": "per-vehicle panel: 80 and 60 side by side; which applies to the car is not decided"}
+ ]
+}

@@ -1,0 +1,982 @@
+{
+ "data": {
+  "name": "star092304/Traffic-sign-detection-VietNam (Hugging Face)",
+  "licence": "CC BY 4.0 in the dataset card metadata; the card's badge links CC BY-NC 4.0",
+  "split": {
+   "train": {
+    "images": 4389,
+    "crops": 7884,
+    "per_class": [
+     6611,
+     44,
+     54,
+     64,
+     164,
+     213,
+     287,
+     31,
+     201,
+     40,
+     20,
+     76,
+     37,
+     42
+    ]
+   },
+   "val": {
+    "images": 2158,
+    "crops": 4014,
+    "per_class": [
+     3449,
+     45,
+     20,
+     13,
+     75,
+     87,
+     160,
+     16,
+     56,
+     25,
+     25,
+     4,
+     1,
+     38
+    ]
+   },
+   "test": {
+    "images": 2650,
+    "crops": 4691,
+    "per_class": [
+     3927,
+     16,
+     28,
+     22,
+     81,
+     61,
+     206,
+     45,
+     136,
+     23,
+     45,
+     11,
+     46,
+     44
+    ]
+   },
+   "guard_images": 960
+  }
+ },
+ "reader": {
+  "parameters": 37766,
+  "onnx_bytes": 154995,
+  "train_crops": 18398,
+  "synthetic_crops": 6500,
+  "test_crops": 4691,
+  "epochs": 15,
+  "train_minutes": 15.3,
+  "val_in_training": true,
+  "test": {
+   "accuracy": 0.9629,
+   "accuracy_speed_signs": 0.8246,
+   "other_read_as_limit": 0.0102,
+   "per_class": {
+    "other": {
+     "n": 3927,
+     "accuracy": 0.9898
+    },
+    "10": {
+     "n": 16,
+     "accuracy": 0.3125
+    },
+    "20": {
+     "n": 28,
+     "accuracy": 0.9286
+    },
+    "30": {
+     "n": 22,
+     "accuracy": 0.8636
+    },
+    "40": {
+     "n": 81,
+     "accuracy": 0.8765
+    },
+    "50": {
+     "n": 61,
+     "accuracy": 0.8361
+    },
+    "60": {
+     "n": 206,
+     "accuracy": 0.8107
+    },
+    "70": {
+     "n": 45,
+     "accuracy": 0.8889
+    },
+    "80": {
+     "n": 136,
+     "accuracy": 0.6544
+    },
+    "90": {
+     "n": 23,
+     "accuracy": 0.913
+    },
+    "100": {
+     "n": 45,
+     "accuracy": 0.9778
+    },
+    "110": {
+     "n": 11,
+     "accuracy": 0.8182
+    },
+    "120": {
+     "n": 46,
+     "accuracy": 0.9565
+    },
+    "end": {
+     "n": 44,
+     "accuracy": 1.0
+    }
+   },
+   "confusion": [
+    [
+     3887,
+     3,
+     0,
+     1,
+     4,
+     2,
+     8,
+     0,
+     8,
+     1,
+     0,
+     1,
+     0,
+     12
+    ],
+    [
+     5,
+     5,
+     0,
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     26,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0,
+     19,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     1,
+     0,
+     0,
+     71,
+     0,
+     1,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     4,
+     0,
+     0,
+     0,
+     0,
+     51,
+     2,
+     0,
+     3,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     2,
+     0,
+     2,
+     11,
+     9,
+     167,
+     0,
+     11,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0,
+     40,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0
+    ],
+    [
+     2,
+     5,
+     0,
+     2,
+     2,
+     10,
+     25,
+     0,
+     89,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     21,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     44,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     9,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     44,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     44
+    ]
+   ],
+   "labels": [
+    "other",
+    "10",
+    "20",
+    "30",
+    "40",
+    "50",
+    "60",
+    "70",
+    "80",
+    "90",
+    "100",
+    "110",
+    "120",
+    "end"
+   ]
+  }
+ },
+ "reader_without_synthetic_test": {
+  "accuracy": 0.9297,
+  "accuracy_speed_signs": 0.6099,
+  "other_read_as_limit": 0.0081
+ },
+ "pipeline": {
+  "split": "test",
+  "images": 2650,
+  "speed_sign_boxes": 557,
+  "max_box_frac": 0.25,
+  "ignored_closeup_boxes": 207,
+  "detection_ap50_speed_sign": 0.4142,
+  "detector_recall_iou50": 0.6248,
+  "operating_score": 0.25,
+  "correct_read_rate": 0.3429,
+  "read_accuracy_on_detected": 0.7816,
+  "false_reads": 116,
+  "false_reads_per_image": 0.0438,
+  "per_value": {
+   "40": {
+    "n": 81,
+    "detected": 73,
+    "correct": 63
+   },
+   "60": {
+    "n": 206,
+    "detected": 97,
+    "correct": 29
+   },
+   "50": {
+    "n": 61,
+    "detected": 26,
+    "correct": 18
+   },
+   "80": {
+    "n": 114,
+    "detected": 76,
+    "correct": 18
+   },
+   "10": {
+    "n": 14,
+    "detected": 6,
+    "correct": 1
+   },
+   "70": {
+    "n": 17,
+    "detected": 12,
+    "correct": 11
+   },
+   "90": {
+    "n": 10,
+    "detected": 7,
+    "correct": 6
+   },
+   "30": {
+    "n": 14,
+    "detected": 12,
+    "correct": 7
+   },
+   "110": {
+    "n": 3,
+    "detected": 2,
+    "correct": 1
+   },
+   "end": {
+    "n": 37,
+    "detected": 37,
+    "correct": 37
+   }
+  },
+  "confusion_detected": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    68,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    20,
+    4,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    2,
+    2,
+    0,
+    0,
+    14,
+    5,
+    61,
+    0,
+    8,
+    0,
+    0,
+    2,
+    0,
+    3
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    0,
+    3,
+    2,
+    9,
+    1,
+    55,
+    3,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    37
+   ]
+  ],
+  "labels": [
+   "other",
+   "10",
+   "20",
+   "30",
+   "40",
+   "50",
+   "60",
+   "70",
+   "80",
+   "90",
+   "100",
+   "110",
+   "120",
+   "end"
+  ],
+  "latency_ms": {
+   "detector_p50": 197.9,
+   "detector_p95": 297.2,
+   "reader_per_crop_p50": 0.44,
+   "reader_per_crop_p95": 0.74
+  },
+  "model_bytes": {
+   "detector_onnx": 9846905,
+   "reader_onnx": 154995
+  }
+ },
+ "pipeline_all_boxes_incl_closeups": {
+  "speed_sign_boxes": 764,
+  "detection_ap50_speed_sign": 0.319,
+  "detector_recall_iou50": 0.483,
+  "correct_read_rate": 0.2605,
+  "read_accuracy_on_detected": 0.7751,
+  "false_reads_per_image": 0.0438
+ },
+ "latency_dedicated": {
+  "frames": 200,
+  "detector_ms_p50": 190.93,
+  "detector_ms_p95": 235.81,
+  "reader_ms_per_crop_p50": 0.47,
+  "reader_ms_per_crop_p95": 0.81,
+  "container": "docker --cpus 4 --memory 8g, linux/arm64 on Apple Silicon, onnxruntime CPU",
+  "note": "measured with no other container running (docker ps showed only buildkit); 4 CPUs, not the 6 of the brief, at the coordinator's request; a Mac core is not a phone or Jetson core."
+ },
+ "vietnam_drives": {
+  "videos": {
+   "hcm-night": {
+    "minutes": 5.0,
+    "frames": 901,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 328.7
+   },
+   "hcm-q1-tanbinh": {
+    "minutes": 5.0,
+    "frames": 901,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 341.3
+   },
+   "hcm-vungtau": {
+    "minutes": 5.0,
+    "frames": 901,
+    "fps": 3.0,
+    "announcements": [
+     [
+      78.33,
+      "50"
+     ],
+     [
+      159.0,
+      "100"
+     ],
+     [
+      162.33,
+      "80"
+     ],
+     [
+      165.0,
+      "70"
+     ]
+    ],
+    "ms_per_frame_p50": 413.7
+   },
+   "mocbai-hcm": {
+    "minutes": 5.0,
+    "frames": 901,
+    "fps": 3.0,
+    "announcements": [
+     [
+      38.0,
+      "50"
+     ]
+    ],
+    "ms_per_frame_p50": 414.0
+   },
+   "vn-city": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [
+     [
+      39.67,
+      "60"
+     ]
+    ],
+    "ms_per_frame_p50": 253.8
+   },
+   "vn-hw1": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 186.0
+   },
+   "vn-hw272": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 177.5
+   },
+   "vn-mbbus": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 177.3
+   },
+   "vn-mbswarm": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 179.6
+   },
+   "vn-mbtruck": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [
+     [
+      29.67,
+      "60"
+     ]
+    ],
+    "ms_per_frame_p50": 178.1
+   },
+   "vn-mbtunnel": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 176.4
+   },
+   "vn-nbridge": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 173.5
+   },
+   "vn-ncity": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 174.8
+   },
+   "vn-ngarage": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 175.5
+   },
+   "vn-nlights": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 174.0
+   },
+   "vn-q1bikes": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 174.6
+   },
+   "vn-q1cross": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 173.9
+   },
+   "vn-q1light": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 177.3
+   },
+   "vn-q1street": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 177.5
+   },
+   "vn-rain": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 174.2
+   },
+   "vn-wet": {
+    "minutes": 1.0,
+    "frames": 180,
+    "fps": 3.0,
+    "announcements": [],
+    "ms_per_frame_p50": 176.6
+   }
+  },
+  "minutes": 37.0,
+  "confirmed": 7,
+  "confirmed_per_hour": 11.4,
+  "frames_with_a_confident_limit_read": 98,
+  "single_frame_reads": {
+   "60": 14,
+   "80": 22,
+   "50": 61,
+   "100": 7,
+   "70": 13,
+   "30": 1,
+   "110": 2
+  },
+  "handcheck": {
+   "method": "For each confirmed limit on the Vietnamese drives: the frame with the box and the 3-4 crops that confirmed it (edge/signs/run_video.py output), looked at by eye.",
+   "checked": 7,
+   "correct": 6,
+   "false_read": 1,
+   "summary": "7 confirmations in 37 min: 6 correct (100, 80, 70, 50, 60, 60); 1 false read: a 5 km/h sign at the QL51 toll plaza read as 50 (5 is not a reader class). Signs passed without a confirmation (misses) were not counted.",
+   "items": [
+    {
+     "video": "hcm-vungtau",
+     "t": 78.3,
+     "read": "50",
+     "truth": "5",
+     "verdict": "false_read",
+     "why": "5 km/h sign at a toll booth; 5 is not in the reader's classes"
+    },
+    {
+     "video": "hcm-vungtau",
+     "t": 159.0,
+     "read": "100",
+     "truth": "100",
+     "verdict": "correct"
+    },
+    {
+     "video": "hcm-vungtau",
+     "t": 162.3,
+     "read": "80",
+     "truth": "80",
+     "verdict": "correct",
+     "why": "far small sign, crops clearly 80"
+    },
+    {
+     "video": "hcm-vungtau",
+     "t": 165.0,
+     "read": "70",
+     "truth": "70",
+     "verdict": "correct"
+    },
+    {
+     "video": "mocbai-hcm",
+     "t": 38.0,
+     "read": "50",
+     "truth": "50",
+     "verdict": "correct"
+    },
+    {
+     "video": "vn-city",
+     "t": 39.7,
+     "read": "60",
+     "truth": "60",
+     "verdict": "correct",
+     "why": "small blurry sign over the street; digits look like 60"
+    },
+    {
+     "video": "vn-mbtruck",
+     "t": 29.7,
+     "read": "60",
+     "truth": "60 (with an 80 on the same panel)",
+     "verdict": "correct",
+     "why": "per-vehicle panel: 80 and 60 side by side; which applies to the car is not decided"
+    }
+   ]
+  }
+ }
+}
