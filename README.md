@@ -4,9 +4,19 @@ Detection and reading of Vietnamese speed-limit signs from dashcam frames, plus 
 
 ## Demo
 
+![Reader demo: frame, crop, read value](media/demo.gif)
+
+**Video:** [media/demo.mp4](media/demo.mp4) (40 s, 960x540). For 12 example images of the public sign set it shows the frame, the 128 px crop, the 32x32 reader input and the reader's top-3 probabilities. What is real and what is not:
+
+- The reader is run for real: `release/sign-reader.param` and `.bin` (the shipped NCNN weights) are loaded by `scripts/ncnn_reader.py` with plain PyTorch ops and run on each crop.
+- The detector is not run. Its weights are not in this repo, so the box and the crop come from the dataset's ground truth.
+- The "by eye" line is my own reading of the image; the examples have no label file here. By that reading 6 of the 12 are right (30, 40, 50, 60, 70, 90), 4 are wrong (110 read as 100; a 60 read as 80; a cut-off 50 read as other; a no-parking sign read as 30, which this reader cannot express because prohibition signs belong to the separate reader), and 2 are too blurry to judge. These 12 are illustration, not a measurement: the measured numbers are in Results. The video is not footage of a drive.
+
+Images: Traffic-sign-detection-VietNam (star092304, Hugging Face), see [NOTICE.md](NOTICE.md).
+
 ![Examples: ground-truth sign frames and an occlusion augmentation](media/examples.jpg)
 
-The image shows frames from the public sign set with ground-truth boxes (top row, bottom left) and one occlusion-augmented copy (bottom right, green blob over a sign). More examples are in `media/dataset_examples/`. There is no mp4: all sign videos made for this work were cut from third-party YouTube drives and are not published (see `media/DRIVE_MEDIA_WANTED.txt`).
+The image shows frames from the public sign set with ground-truth boxes (top row, bottom left) and one occlusion-augmented copy (bottom right, green blob over a sign). More examples are in `media/dataset_examples/`. All sign videos made for this work were cut from third-party YouTube drives and are not published.
 
 ## Results
 
@@ -76,14 +86,36 @@ Details, data split and the phone formats are in `docs/signs_design.md`.
 
 ## How to run
 
-The labels and the temporal rule need only Python 3 and pytest:
+Tested on macOS with Python 3.11. Create an environment (the demo run used torch 2.15.0, numpy 2.4.6, Pillow 13.0.0, pytest 9.2.0; `requirements.txt` pins the versions of the original pipeline) and `ffmpeg` on the PATH for the video:
 
 ```bash
-pip install pytest==9.2.0
+git clone https://github.com/workcaominh-gif/vn-speed-sign-reader.git
+cd vn-speed-sign-reader
+python3 -m venv .venv && . .venv/bin/activate
+pip install torch numpy pillow pytest==9.2.0
+```
+
+Unit tests (labels and the temporal rule; stdlib plus pytest):
+
+```bash
 scripts/run_tests.sh          # 9 tests
 ```
 
-The full pipeline needs Docker, the sign set from Hugging Face, and the detector weights (see `release/CHECKPOINTS.md`):
+Read a crop with the shipped weights (no ncnn, ONNX or Core ML runtime needed):
+
+```bash
+python3 scripts/ncnn_reader.py media/dataset_examples/ex01_crop.jpg media/dataset_examples/ex02_crop.jpg
+# media/dataset_examples/ex01_crop.jpg: 30 (p=0.62)
+# media/dataset_examples/ex02_crop.jpg: 40 (p=0.96)
+```
+
+Re-make the demo video and GIF (about 20 s):
+
+```bash
+python3 scripts/make_demo.py   # writes media/demo.mp4 (about 0.5 MB) and media/demo.gif (about 0.5 MB)
+```
+
+The full training and evaluation pipeline needs Docker, the sign set from Hugging Face, and the detector weights (see `release/CHECKPOINTS.md`):
 
 ```bash
 docker build --platform linux/arm64 -t signs-perception edge/signs
@@ -95,7 +127,7 @@ edge/signs/run.sh evaluate    # end-to-end on the test blocks
 python3 -m edge.signs.report  # writes the tables in results/
 ```
 
-The scores in `results/` came from an earlier copy of these scripts; I did not re-run the pipeline for this release (unverified reproduction).
+The scores in `results/` came from an earlier copy of these scripts; I did not re-run the Docker pipeline for this release (unverified reproduction).
 
 ## Checkpoints
 

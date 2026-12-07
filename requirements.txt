@@ -5,3 +5,4 @@ torch==2.5.1
 matplotlib==3.9.2
 ultralytics==8.4.150
 pytest==9.2.0
+pillow==13.0.0
