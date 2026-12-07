@@ -4,7 +4,11 @@ Detection and reading of Vietnamese speed-limit signs from dashcam frames, plus 
 
 ## Demo
 
-![Reader demo: frame, crop, read value](media/demo.gif)
+<!-- inline-videos -->
+**Demo** ([full-quality file](media/demo.mp4))
+
+https://github.com/user-attachments/assets/9421c6f5-ffe7-4288-96ea-429f5a0a7f10
+
 
 **Video:** [media/demo.mp4](media/demo.mp4) (40 s, 960x540). For 12 example images of the public sign set it shows the frame, the 128 px crop, the 32x32 reader input and the reader's top-3 probabilities. What is real and what is not:
 
